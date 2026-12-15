@@ -10,6 +10,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
@@ -49,6 +50,18 @@ public class GlobalExceptionHandler {
                 .collect(Collectors.joining(", "));
 
         log.warn("Constraint violation: {}", message);
+        return ResponseEntity
+                .badRequest()
+                .body(ErrorResponse.of(ErrorCode.VALIDATION_ERROR.getCode(), message));
+    }
+
+    @ExceptionHandler(HandlerMethodValidationException.class)
+    public ResponseEntity<ErrorResponse> handleHandlerMethodValidationException(HandlerMethodValidationException ex) {
+        String message = ex.getAllErrors().stream()
+                .map(err -> err.getDefaultMessage() != null ? err.getDefaultMessage() : "Validation failed")
+                .collect(Collectors.joining(", "));
+
+        log.warn("Method validation error: {}", message);
         return ResponseEntity
                 .badRequest()
                 .body(ErrorResponse.of(ErrorCode.VALIDATION_ERROR.getCode(), message));
