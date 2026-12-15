@@ -20,9 +20,6 @@ public class AirportService {
     }
 
     public ApiResponse<AirportResponse> searchAirports(String keyword) {
-        if (keyword == null || keyword.isBlank()) {
-            throw new ApiException(ErrorCode.BAD_REQUEST, "Keyword cannot be empty");
-        }
 
         keyword = keyword.trim();
         List<AirportEntity> results = airportRepository.findByIataCodeIgnoreCase(keyword);
