@@ -18,7 +18,7 @@ public class SearchController {
 
     private final SearchService searchService;
 
-    @PostMapping("/search")
+    @PostMapping
     public ResponseEntity<ApiResponse<SearchResponse>> searchFlights(@Valid @RequestBody SearchRequest request) {
         return ResponseEntity.ok(searchService.searchFlights(request));
     }
