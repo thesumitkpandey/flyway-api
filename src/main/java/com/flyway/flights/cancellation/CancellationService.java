@@ -20,8 +20,8 @@ public class CancellationService {
     private final WebClient duffelWebClient;
     private final CancellationMapper cancellationMapper;
 
-    public ApiResponse<OrderCancellationResponse> cancelOrder(CancelOrderRequest request) {
-        Map<String, Object> body = Map.of("data", request);
+    public ApiResponse<OrderCancellationResponse> cancelOrder(String orderId) {
+        Map<String, Object> body = Map.of("data", Map.of("order_id", orderId));
 
         SupplierOrderCancellationResponse quoteResponse = duffelWebClient.post()
                 .uri("/air/order_cancellations")
