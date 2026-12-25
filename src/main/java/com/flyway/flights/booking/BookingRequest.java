@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
-public class CreateOrderRequest {
+public class BookingRequest {
 
     @NotEmpty(message = "At least one selected offer is required")
     private List<String> selectedOffers;

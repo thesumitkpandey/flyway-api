@@ -7,7 +7,7 @@ import lombok.Data;
 
 @Data
 @Builder
-public class OrderResponse {
+public class BookingResponse {
 
     private String orderId;
     private String bookingReference;

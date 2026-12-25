@@ -20,10 +20,10 @@ public class BookingService {
     private final WebClient duffelWebClient;
     private final BookingMapper bookingMapper;
 
-    public ApiResponse<OrderResponse> createOrder(CreateOrderRequest request) {
+    public ApiResponse<BookingResponse> createOrder(BookingRequest request) {
         Map<String, Object> body = Map.of("data", request);
 
-        SupplierOrderResponse supplierResponse = duffelWebClient.post()
+        SupplierBookingResponse supplierResponse = duffelWebClient.post()
                 .uri("/air/orders")
                 .bodyValue(body)
                 .retrieve()
@@ -32,10 +32,10 @@ public class BookingService {
                                 .map(errorBody -> new ApiException(
                                         ErrorCode.BAD_REQUEST,
                                         "Duffel API error: " + errorBody)))
-                .bodyToMono(SupplierOrderResponse.class)
+                .bodyToMono(SupplierBookingResponse.class)
                 .block();
 
-        OrderResponse order = bookingMapper.toOrderResponse(supplierResponse);
+        BookingResponse order = bookingMapper.toBookingResponse(supplierResponse);
         return ApiResponse.success("Order created successfully",
                 order != null ? List.of(order) : List.of());
     }

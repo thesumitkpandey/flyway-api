@@ -5,7 +5,7 @@ import java.util.List;
 import lombok.Data;
 
 @Data
-public class SupplierOrderResponse {
+public class SupplierBookingResponse {
 
     private OrderData data;
 

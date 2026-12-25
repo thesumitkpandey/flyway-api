@@ -19,7 +19,7 @@ public class BookingController {
     private final BookingService bookingService;
 
     @PostMapping("/book")
-    public ResponseEntity<ApiResponse<OrderResponse>> createOrder(@Valid @RequestBody CreateOrderRequest request) {
+    public ResponseEntity<ApiResponse<BookingResponse>> createOrder(@Valid @RequestBody BookingRequest request) {
         return ResponseEntity.ok(bookingService.createOrder(request));
     }
 }

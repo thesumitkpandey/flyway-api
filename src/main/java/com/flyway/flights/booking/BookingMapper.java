@@ -7,14 +7,14 @@ import org.springframework.stereotype.Component;
 @Component
 public class BookingMapper {
 
-    public OrderResponse toOrderResponse(SupplierOrderResponse supplierResponse) {
+    public BookingResponse toBookingResponse(SupplierBookingResponse supplierResponse) {
         if (supplierResponse == null || supplierResponse.getData() == null) {
             return null;
         }
 
-        SupplierOrderResponse.OrderData data = supplierResponse.getData();
+        SupplierBookingResponse.OrderData data = supplierResponse.getData();
 
-        return OrderResponse.builder()
+        return BookingResponse.builder()
                 .orderId(data.getId())
                 .bookingReference(data.getBookingReference())
                 .airlineName(data.getOwner() != null ? data.getOwner().getName() : null)
@@ -27,13 +27,13 @@ public class BookingMapper {
                 .build();
     }
 
-    private List<OrderResponse.PassengerSummary> mapPassengers(
-            List<SupplierOrderResponse.Passenger> passengers) {
+    private List<BookingResponse.PassengerSummary> mapPassengers(
+            List<SupplierBookingResponse.Passenger> passengers) {
         if (passengers == null) {
             return List.of();
         }
         return passengers.stream()
-                .map(p -> OrderResponse.PassengerSummary.builder()
+                .map(p -> BookingResponse.PassengerSummary.builder()
                         .id(p.getId())
                         .givenName(p.getGivenName())
                         .familyName(p.getFamilyName())
@@ -42,20 +42,20 @@ public class BookingMapper {
                 .toList();
     }
 
-    private List<OrderResponse.SliceSummary> mapSlices(
-            List<SupplierOrderResponse.Slice> slices) {
+    private List<BookingResponse.SliceSummary> mapSlices(
+            List<SupplierBookingResponse.Slice> slices) {
         if (slices == null) {
             return List.of();
         }
         return slices.stream()
                 .map(slice -> {
-                    List<SupplierOrderResponse.Segment> segments = slice.getSegments();
-                    SupplierOrderResponse.Segment first = (segments != null && !segments.isEmpty())
+                    List<SupplierBookingResponse.Segment> segments = slice.getSegments();
+                    SupplierBookingResponse.Segment first = (segments != null && !segments.isEmpty())
                             ? segments.get(0) : null;
-                    SupplierOrderResponse.Segment last = (segments != null && !segments.isEmpty())
+                    SupplierBookingResponse.Segment last = (segments != null && !segments.isEmpty())
                             ? segments.get(segments.size() - 1) : null;
 
-                    return OrderResponse.SliceSummary.builder()
+                    return BookingResponse.SliceSummary.builder()
                             .origin(slice.getOrigin() != null ? slice.getOrigin().getIataCode() : null)
                             .destination(slice.getDestination() != null ? slice.getDestination().getIataCode() : null)
                             .departureTime(first != null ? first.getDepartingAt() : null)

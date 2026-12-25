@@ -23,7 +23,7 @@ public class CancellationService {
     public ApiResponse<OrderCancellationResponse> cancelOrder(String orderId) {
         Map<String, Object> body = Map.of("data", Map.of("order_id", orderId));
 
-        SupplierOrderCancellationResponse quoteResponse = duffelWebClient.post()
+        SupplierCancellationResponse quoteResponse = duffelWebClient.post()
                 .uri("/air/order_cancellations")
                 .bodyValue(body)
                 .retrieve()
@@ -32,7 +32,7 @@ public class CancellationService {
                                 .map(errorBody -> new ApiException(
                                         ErrorCode.BAD_REQUEST,
                                         "Duffel API error: " + errorBody)))
-                .bodyToMono(SupplierOrderCancellationResponse.class)
+                .bodyToMono(SupplierCancellationResponse.class)
                 .block();
 
         if (quoteResponse == null || quoteResponse.getData() == null
@@ -42,7 +42,7 @@ public class CancellationService {
 
         String cancellationId = quoteResponse.getData().getId();
 
-        SupplierOrderCancellationResponse confirmedResponse = duffelWebClient.post()
+        SupplierCancellationResponse confirmedResponse = duffelWebClient.post()
                 .uri("/air/order_cancellations/{id}/actions/confirm", cancellationId)
                 .retrieve()
                 .onStatus(HttpStatusCode::isError, clientResponse ->
@@ -50,7 +50,7 @@ public class CancellationService {
                                 .map(errorBody -> new ApiException(
                                         ErrorCode.BAD_REQUEST,
                                         "Duffel API error: " + errorBody)))
-                .bodyToMono(SupplierOrderCancellationResponse.class)
+                .bodyToMono(SupplierCancellationResponse.class)
                 .block();
 
         OrderCancellationResponse cancellation = cancellationMapper.toCancellationResponse(confirmedResponse);

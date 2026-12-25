@@ -3,7 +3,7 @@ package com.flyway.flights.cancellation;
 import lombok.Data;
 
 @Data
-public class SupplierOrderCancellationResponse {
+public class SupplierCancellationResponse {
 
     private CancellationData data;
 
