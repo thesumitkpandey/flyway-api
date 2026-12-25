@@ -23,7 +23,8 @@ public class SearchService {
     private final SearchMapper searchMapper;
 
     public ApiResponse<SearchResponse> searchFlights(SearchRequest request) {
-        Map<String, Object> body = Map.of("data", request);
+        SupplierSearchRequest supplierRequest = searchMapper.toSupplierRequest(request);
+        Map<String, Object> body = Map.of("data", supplierRequest);
 
         SupplierSearchResponse supplierResponse = duffelWebClient.post()
                 .uri("/air/offer_requests")

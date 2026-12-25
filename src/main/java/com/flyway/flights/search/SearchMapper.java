@@ -1,5 +1,7 @@
 package com.flyway.flights.search;
 
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,6 +9,30 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class SearchMapper {
+
+    public SupplierSearchRequest toSupplierRequest(SearchRequest request) {
+        LocalDate today = LocalDate.now();
+
+        List<SupplierSearchRequest.Slice> slices = request.getSlices().stream()
+                .map(slice -> SupplierSearchRequest.Slice.builder()
+                        .origin(slice.getOrigin())
+                        .destination(slice.getDestination())
+                        .departureDate(slice.getDepartureDate())
+                        .build())
+                .toList();
+
+        List<SupplierSearchRequest.Passenger> passengers = request.getPassengers().stream()
+                .map(passenger -> SupplierSearchRequest.Passenger.builder()
+                        .name(passenger.getName())
+                        .age(Math.max(0, Period.between(passenger.getDob(), today).getYears()))
+                        .build())
+                .toList();
+
+        return SupplierSearchRequest.builder()
+                .slices(slices)
+                .passengers(passengers)
+                .build();
+    }
 
     public List<SearchResponse> toSearchResponses(SupplierSearchResponse supplierResponse) {
         if (supplierResponse == null || supplierResponse.getData() == null
